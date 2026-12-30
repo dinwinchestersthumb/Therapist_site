@@ -110,6 +110,24 @@ h2 em,.it{font-style:italic}
   html.mopen,html.mopen body{overflow:hidden}
 }
 </style>
+<style>
+.nw{white-space:nowrap}
+@media (max-width:860px){
+  html .foot{padding:56px 20px 28px}
+  html .foot-in{display:flex;flex-direction:column;gap:40px}
+  html .foot-name{font-size:28px}
+  html .foot-role{margin-top:10px;font-size:15px;line-height:1.5;max-width:none}
+  html .foot-contacts .foot-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  html .foot-contacts ul{flex-direction:row;flex-wrap:wrap;gap:8px}
+  html .foot-contacts li{flex:1 1 auto}
+  html .foot .foot-contacts ul a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,243,240,.18);background:rgba(238,243,240,.06);color:var(--ink);font-size:15px}
+  html .foot-docs .foot-h{margin-bottom:8px;font-size:13px}
+  html .foot-docs ul{gap:0}
+  html .foot .foot-docs ul a{display:inline-block;padding:7px 0;font-size:14px;color:var(--ink-2)}
+  html .foot-bottom{margin-top:36px;padding-top:18px;font-size:13px;align-items:center}
+  html .foot-bottom a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style>
 </head>
 <body>
 <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -571,7 +589,7 @@ h2 em{font-style:normal;color:var(--mint)}
   <div class="foot-in">
     <div class="foot-brand">
       <p class="foot-name">Максим Шадрин-Пекке</p>
-      <p class="foot-role">Психолог. Гештальт, КПТ и&nbsp;схема-терапия. Онлайн и&nbsp;очно в&nbsp;Санкт-Петербурге, пл.&nbsp;Восстания.</p>
+      <p class="foot-role">Психолог. Гештальт, КПТ и&nbsp;<span class="nw">схема-терапия</span>. Онлайн и&nbsp;очно в&nbsp;<span class="nw">Санкт-Петербурге</span>, пл.&nbsp;Восстания.</p>
     </div>
     <nav class="foot-contacts" aria-label="Контакты">
       <p class="foot-h">Контакты</p>

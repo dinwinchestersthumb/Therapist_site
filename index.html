@@ -562,15 +562,15 @@ h2 em{font-style:normal;color:var(--mint)}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const g=c.getContext('2d'),N=11;let dpr=1;
  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;g.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',()=>{size();draw()});
- let x=-100,y=-100,run=false,r=10,rt=10,big=false,down=false;const P=Array.from({length:N},()=>({x:-100,y:-100}));
+ let x=-100,y=-100,run=false,r=8,rt=8,big=false,down=false;const P=Array.from({length:N},()=>({x:-100,y:-100}));
  const blob=(pad,col)=>{g.fillStyle=col;g.beginPath();
   for(let i=N-1;i>0;i--){const a=P[i],b=P[i-1],d=Math.hypot(b.x-a.x,b.y-a.y),st=Math.max(1,Math.ceil(d/1.5));
    for(let k=0;k<st;k++){const t=k/st,u=(i-t)/N,rr=r*(1-u*.72)+pad;const px=a.x+(b.x-a.x)*t,py=a.y+(b.y-a.y)*t;g.moveTo(px+rr,py);g.arc(px,py,rr,0,6.2832)}}
   g.moveTo(P[0].x+r+pad,P[0].y);g.arc(P[0].x,P[0].y,r+pad,0,6.2832);g.fill()};
- const draw=()=>{g.clearRect(0,0,c.width,c.height);blob(1.6,'rgba(169,201,192,.85)');blob(0,'#1d433f')};
- const tick=()=>{rt=down?7:big?23:10;r+=(rt-r)*.2;
-  P[0].x+=(x-P[0].x)*.24;P[0].y+=(y-P[0].y)*.24;
-  for(let i=1;i<N;i++){P[i].x+=(P[i-1].x-P[i].x)*.58;P[i].y+=(P[i-1].y-P[i].y)*.58}
+ const draw=()=>{g.clearRect(0,0,c.width,c.height);blob(0,'#1d433f')};
+ const tick=()=>{rt=down?5:big?18:8;r+=(rt-r)*.12;
+  P[0].x+=(x-P[0].x)*.12;P[0].y+=(y-P[0].y)*.12;
+  for(let i=1;i<N;i++){P[i].x+=(P[i-1].x-P[i].x)*.5;P[i].y+=(P[i-1].y-P[i].y)*.5}
   draw();const L=P[N-1];
   if(Math.abs(x-P[0].x)>.1||Math.abs(y-P[0].y)>.1||Math.abs(L.x-P[0].x)>.1||Math.abs(L.y-P[0].y)>.1||Math.abs(rt-r)>.05)requestAnimationFrame(tick);else run=false};
  const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};

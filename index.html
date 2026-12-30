@@ -54,7 +54,7 @@ h2 em,.it{font-style:italic}
 @keyframes a3{to{transform:translate(-18vw,14vh) scale(.8)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes clear{from{filter:blur(18px);transform:scale(1.08)}to{filter:none;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.drift>i):not(.cur),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -402,7 +402,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none
 .drift i:nth-child(3){width:101vw;height:120vh;left:calc(100.4vw - 50.5vw);top:calc(88.4vh - 60vh);background:radial-gradient(closest-side,rgba(224,123,79,.45),transparent 70%)}
 .drift i:nth-child(4){width:115vw;height:134vh;left:calc(88.4vw - 57.5vw);top:calc(2vh - 67vh);background:radial-gradient(closest-side,rgba(38,96,118,.95),transparent 70%)}
 .drift i:nth-child(5){width:82vw;height:101vh;left:calc(6.8vw - 41vw);top:calc(16.4vh - 50.5vh);background:radial-gradient(closest-side,rgba(224,123,79,.55),transparent 70%)}
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .drift i:nth-child(1){animation:d1 46s ease-in-out -12s infinite alternate}
   .drift i:nth-child(2){animation:d2 58s ease-in-out -30s infinite alternate}
   .drift i:nth-child(3){animation:d3 52s ease-in-out -8s infinite alternate}
@@ -499,7 +499,7 @@ h2 em{font-style:normal;color:var(--mint)}
 .contact .wrap.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;row-gap:var(--s-group);text-align:left;align-items:end}
 .contact figure.c-ph{grid-column:1/5;width:auto;margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:none}
 .contact figure.c-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-.contact .c-txt{grid-column:6/13;display:flex;flex-direction:column;align-items:flex-start}
+.contact .c-txt{grid-column:6/13;align-self:center;display:flex;flex-direction:column;align-items:flex-start}
 .contact .c-txt .lead{margin-top:var(--s-head)}
 .contact .c-txt h2{font-size:clamp(40px,5vw,72px)}
 .contact .sign{margin:24px 0 0;font:400 var(--t-h3)/1 var(--serif);color:var(--mint)}
@@ -535,12 +535,12 @@ h2 em{font-style:normal;color:var(--mint)}
 .cur.on{opacity:1}
 .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(238,243,240,.08);border-color:rgba(238,243,240,.3)}
 .cur.down{background:rgba(238,243,240,.16)}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
 </style>
 <div class="cur" aria-hidden="true"></div>
 <script>
 {const c=document.querySelector('.cur');
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  let x=-100,y=-100,cx=-100,cy=-100,run=false;
  const tick=()=>{cx+=(x-cx)*.16;cy+=(y-cy)*.16;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(x-cx)>.1||Math.abs(y-cy)>.1)requestAnimationFrame(tick);else run=false};
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!c.classList.contains('on')){cx=x;cy=y;c.classList.add('on')}if(!run){run=true;requestAnimationFrame(tick)}

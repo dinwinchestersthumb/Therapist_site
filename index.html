@@ -84,13 +84,13 @@ h2 em,.it{font-style:italic}
 @media (max-width:900px){
   html .hero2 .h2nav ul{display:none}
   html:root{--s-head:34px;--s-group:56px}
-  html .hero2 .h2photo{margin-top:84px}
+  html .hero2 .h2photo{margin:84px 20px 0;width:calc(100% - 40px)}
   html .hero2 .h2text{margin-top:44px;gap:44px}
   html .hero2 h1{gap:16px}
   html .hero2 .h2act{gap:36px}
   html .hero2 .h2facts{margin:64px 20px 40px}
   html .hero2 .h2facts li{padding:18px 0}
-  .mb{display:grid;place-items:center;position:fixed;top:14px;right:16px;z-index:97;width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,243,240,.22);background:rgba(18,33,31,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;padding:0;transition:transform .16s var(--ease),background-color .3s var(--ease)}
+  .mb{display:grid;place-items:center;position:fixed;top:14px;right:20px;z-index:97;width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,243,240,.22);background:rgba(18,33,31,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;padding:0;transition:transform .16s var(--ease),background-color .3s var(--ease)}
   .mb:active{transform:scale(.94)}
   .mb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
   .mb i{position:absolute;left:15px;right:15px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .2s}
@@ -128,6 +128,7 @@ h2 em,.it{font-style:italic}
   html .foot-bottom a{display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
+<style>@media (min-width:601px) and (max-width:900px){html .hero2 .h2photo{aspect-ratio:3/2}html .hero2 .h2photo img{object-position:50% 20%}}</style>
 </head>
 <body>
 <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>

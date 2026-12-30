@@ -557,10 +557,10 @@ h2 em{font-style:normal;color:var(--mint)}
   <div class="foot-bottom"><span>© 2026 Максим Шадрин-Пекке</span><a href="#top">Наверх</a></div>
 </footer>
 <style>
-.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#eef3f0;pointer-events:none;z-index:100;opacity:0;transition:opacity .3s var(--ease),width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .35s var(--ease)}
+.cur{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#16302d;box-shadow:0 0 0 1px rgba(169,201,192,.5),0 4px 14px rgba(0,0,0,.35);pointer-events:none;z-index:100;opacity:0;will-change:transform;transition:opacity .3s var(--ease),width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .35s var(--ease)}
 .cur.on{opacity:1}
-.cur.big{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(238,243,240,.35)}
-.cur.down{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.cur.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(22,48,45,.55)}
+.cur.down{width:14px;height:14px;margin:-7px 0 0 -7px}
 @media (hover:none),(pointer:coarse){.cur{display:none}}
 </style>
 <div class="cur" aria-hidden="true"></div>
@@ -568,7 +568,10 @@ h2 em{font-style:normal;color:var(--mint)}
 {const c=document.querySelector('.cur');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  let x=-100,y=-100,cx=-100,cy=-100,run=false;
- const tick=()=>{cx+=(x-cx)*.085;cy+=(y-cy)*.085;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(x-cx)>.1||Math.abs(y-cy)>.1)requestAnimationFrame(tick);else run=false};
+ let sm=0,ang=0;
+ const tick=()=>{const dx=(x-cx)*.085,dy=(y-cy)*.085;cx+=dx;cy+=dy;const v=Math.hypot(dx,dy);if(v>.3)ang=Math.atan2(dy,dx)*57.2958;sm+=(Math.min(v/28,.55)-sm)*.18;
+  c.style.transform=`translate3d(${cx}px,${cy}px,0) rotate(${ang}deg) scale(${1+sm},${1-sm*.55})`;
+  if(Math.abs(x-cx)>.1||Math.abs(y-cy)>.1||sm>.002)requestAnimationFrame(tick);else run=false};
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!c.classList.contains('on')){cx=x;cy=y;c.classList.add('on')}if(!run){run=true;requestAnimationFrame(tick)}
   c.classList.toggle('big',!!e.target.closest('a,button,[role="button"]'))},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));

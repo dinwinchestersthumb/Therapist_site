@@ -549,5 +549,19 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>c.classList.remove('down'));
 }}
 </script>
+<script>
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const id=a.getAttribute('href');const t=id==='#'||id==='#top'?document.body:document.querySelector(id);if(!t)return;
+ e.preventDefault();
+ const html=document.documentElement;html.style.scrollBehavior='auto';
+ const y0=scrollY,y1=id==='#'||id==='#top'?0:t.getBoundingClientRect().top+scrollY,d=y1-y0;
+ const T=Math.min(1400,Math.max(600,Math.abs(d)*.35)),s0=performance.now();
+ const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+ let stop=false;const cancel=()=>stop=true;addEventListener('wheel',cancel,{once:true,passive:true});addEventListener('touchstart',cancel,{once:true,passive:true});
+ const step=now=>{if(stop){html.style.scrollBehavior='';return}const k=Math.min(1,(now-s0)/T);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else{html.style.scrollBehavior='';history.replaceState(null,'',id)}};
+ requestAnimationFrame(step);
+});
+</script>
 </body>
 </html>

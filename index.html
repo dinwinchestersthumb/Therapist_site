@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Психолог Максим Шадрин-Пекке — гештальт, КПТ и схема-терапия, СПб</title>
 <meta name="description" content="Психолог Максим Шадрин-Пекке: гештальт, КПТ и схема-терапия. Работаю с 2018 года. Онлайн и очно в Санкт-Петербурге, пл. Восстания.">
@@ -34,7 +35,7 @@ h2 em,.it{font-style:italic}
 :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--ground);font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .4s var(--ease),background-color .4s var(--ease)}
 .btn:hover{transform:translateY(-2px);background:#fff}
-.btn:active{transform:none}
+.btn:active{transform:scale(.97);transition-duration:.12s}
 .frost{position:relative;border-radius:28px;background:linear-gradient(180deg,var(--frost-hi),transparent 30%,transparent 70%,var(--frost-lo));backdrop-filter:blur(40px) saturate(1.15);-webkit-backdrop-filter:blur(40px) saturate(1.15);box-shadow:inset 0 1px 0 var(--frost-hi),inset 0 0 0 1px var(--frost-hi)}
 .lights{position:absolute;inset:0;z-index:-2;filter:blur(min(9vw,110px));pointer-events:none}
 .sec .lights{-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
@@ -54,7 +55,32 @@ h2 em,.it{font-style:italic}
 @keyframes a3{to{transform:translate(-18vw,14vh) scale(.8)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes clear{from{filter:blur(18px);transform:scale(1.08)}to{filter:none;transform:none}}
-@media (prefers-reduced-motion:reduce){*:not(.drift>i):not(.lights>span):not(.cur),*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.drift>i):not(.lights>span):not(.cur):not([data-rv]):not([data-rv] img):not(.h2in),*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Появление: первый экран при загрузке, остальное при прокрутке, один раз */
+.js .h2in{animation:h2in 1s var(--ease) backwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+@keyframes h2in{from{opacity:0;transform:translateY(18px)}}
+.js [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-rv].in{opacity:1;transform:none}
+.js figure[data-rv]{transform:none;clip-path:inset(8% 0 0 0 round 20px);transition:opacity .9s var(--ease),clip-path 1.2s var(--ease)}
+.js figure[data-rv].in{clip-path:inset(0 0 0 0 round 0)}
+.js figure[data-rv] img{transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.js figure[data-rv].in img{transform:none}
+@media (prefers-reduced-motion:reduce){
+  @keyframes h2in{from{opacity:0}}
+  .js [data-rv],.js figure[data-rv]{transform:none;clip-path:none}
+  .js figure[data-rv] img{transform:none}
+}
+</style>
+<style>
+/* Фото не больше экрана по высоте при широкой сетке */
+@media (min-width:861px){
+  .about .pics{width:min(100%,calc(76svh * .8));justify-self:start}
+  .club figure{width:min(100%,calc(76svh * .75));justify-self:end}
+  .contact .wrap.grid{max-width:1240px}
+}
+@media (min-width:1600px){.about .text{grid-column:5/12}}
 </style>
 </head>
 <body>
@@ -81,7 +107,7 @@ h2 em,.it{font-style:italic}
 .hero2 .h2say b{font-weight:500}
 .hero2 .h2btn{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(280px,24vw,360px);min-height:56px;padding:0 32px;border-radius:999px;background:var(--ember);color:#1a0f0a;font:500 17px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),filter .35s var(--ease)}
 .hero2 .h2btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.hero2 .h2btn:active{transform:none}
+.hero2 .h2btn:active{transform:scale(.97);transition-duration:.12s}
 .hero2 .h2facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;font-size:15px;line-height:1.45;color:var(--ink-2);padding:0;margin:0;border-top:1px solid var(--rule);list-style:none}
 .hero2 .h2facts li{padding:18px 24px 4px}
 .hero2 .h2facts li:first-child{padding-left:0}
@@ -455,7 +481,7 @@ h2 em{font-style:italic}
 .price .btn{order:3;align-self:stretch;min-height:56px;padding:0 32px}
 .contact .go{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(280px,24vw,360px);min-height:56px;padding:0 32px;border-radius:999px;background:var(--ember);color:#1a0f0a;font:500 var(--t-btn)/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),filter .35s var(--ease)}
 .contact .go:hover{transform:translateY(-2px);filter:brightness(1.07);background-size:auto}
-.contact .go:active{transform:none}
+.contact .go:active{transform:scale(.97);transition-duration:.12s}
 .contact .go span{display:none}
 @media (max-width:860px){.contact .go{align-self:stretch}}
 :root{--terra:#B9653F;--on-terra:#FFF3EA}
@@ -562,6 +588,19 @@ document.addEventListener('click',e=>{
  const step=now=>{if(stop){html.style.scrollBehavior='';return}const k=Math.min(1,(now-s0)/T);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else{html.style.scrollBehavior='';history.replaceState(null,'',id)}};
  requestAnimationFrame(step);
 });
+</script>
+<script>
+{const q=(sel,stag)=>document.querySelectorAll(sel).forEach((el,i)=>{el.setAttribute('data-rv','');if(stag)el.style.setProperty('--i',i%12)});
+document.querySelectorAll('.hero2 .h2nav,.hero2 .h2role,.hero2 .h2nm,.hero2 .h2say,.hero2 .h2btn,.hero2 .h2facts').forEach((el,i)=>{el.classList.add('h2in');el.style.setProperty('--i',i)});
+q('main h2');q('main .lead');q('.about .quote');q('.about .body p',1);
+q('.help ol li',1);q('.method .pair>.frost',1);q('.edu tbody tr',1);q('.services .price',1);
+q('.club .text>p',1);q('.about figure.big,.club figure,.contact figure.c-ph');
+q('.foot-in>*',1);
+const els=document.querySelectorAll('[data-rv]');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ els.forEach(e=>io.observe(e));}
+}
 </script>
 </body>
 </html>

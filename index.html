@@ -55,7 +55,7 @@ h2 em,.it{font-style:italic}
 @keyframes a3{to{transform:translate(-18vw,14vh) scale(.8)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes clear{from{filter:blur(18px);transform:scale(1.08)}to{filter:none;transform:none}}
-@media (prefers-reduced-motion:reduce){*:not(.drift>i):not(.lights>span):not(.cur):not([data-rv]):not([data-rv] img):not(.h2in),*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.drift>i):not(.lights>span):not(.cur):not([data-rv]):not([data-rv] img):not(.h2in):not(.mdrawer):not(.mshade):not(.mb i):not(.mdrawer li):not(.mgo),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 /* Появление: первый экран при загрузке, остальное при прокрутке, один раз */
@@ -78,6 +78,38 @@ h2 em,.it{font-style:italic}
 @media (min-width:1600px){.about .text{grid-column:5/12}}
 </style>
 <style>@media (min-width:861px){.price h3{min-height:2.2em}}</style>
+<style>
+/* Мобильное меню: кнопка справа, панель выезжает справа */
+.mb,.mdrawer,.mshade{display:none}
+@media (max-width:900px){
+  html .hero2 .h2nav ul{display:none}
+  html:root{--s-head:34px;--s-group:56px}
+  html .hero2 .h2photo{margin-top:84px}
+  html .hero2 .h2text{margin-top:44px;gap:44px}
+  html .hero2 h1{gap:16px}
+  html .hero2 .h2act{gap:36px}
+  html .hero2 .h2facts{margin:64px 20px 40px}
+  html .hero2 .h2facts li{padding:18px 0}
+  .mb{display:grid;place-items:center;position:fixed;top:14px;right:16px;z-index:97;width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,243,240,.22);background:rgba(18,33,31,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;padding:0;transition:transform .16s var(--ease),background-color .3s var(--ease)}
+  .mb:active{transform:scale(.94)}
+  .mb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .mb i{position:absolute;left:15px;right:15px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .2s}
+  .mb i:nth-child(1){transform:translateY(-4px)}
+  .mb i:nth-child(2){transform:translateY(4px)}
+  .mopen .mb i:nth-child(1){transform:rotate(45deg)}
+  .mopen .mb i:nth-child(2){transform:rotate(-45deg)}
+  .mshade{display:block;position:fixed;inset:0;z-index:95;background:rgba(6,12,11,.55);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+  .mopen .mshade{opacity:1;pointer-events:auto}
+  .mdrawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:96;width:min(86vw,380px);padding:96px 28px 32px;background:rgba(16,30,28,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-left:1px solid rgba(238,243,240,.1);transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s;overflow-y:auto}
+  .mopen .mdrawer{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .mdrawer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .mdrawer li a{display:block;padding:12px 0;font:400 clamp(28px,8vw,36px)/1.1 var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .mdrawer li,.mdrawer .mgo{opacity:0;transform:translateX(24px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+  .mopen .mdrawer li,.mopen .mdrawer .mgo{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 45ms + 120ms)}
+  .mdrawer .mgo{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--terra);color:var(--on-terra);text-decoration:none;font:500 var(--t-btn)/1 var(--sans)}
+  html.mopen,html.mopen body{overflow:hidden}
+}
+</style>
 </head>
 <body>
 <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -559,6 +591,28 @@ h2 em{font-style:normal;color:var(--mint)}
 .cur.down{background:rgba(238,243,240,.16)}
 @media (hover:none),(pointer:coarse){.cur{display:none}}
 </style>
+<button class="mb" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i></button>
+<div class="mshade" aria-hidden="true"></div>
+<nav class="mdrawer" id="mdrawer" aria-label="Меню">
+  <ul>
+    <li style="--i:0"><a href="#help">С&nbsp;чем работаю</a></li>
+    <li style="--i:1"><a href="#about">Обо мне</a></li>
+    <li style="--i:2"><a href="#method">Подход</a></li>
+    <li style="--i:3"><a href="#education">Образование</a></li>
+    <li style="--i:4"><a href="#services">Услуги</a></li>
+    <li style="--i:5"><a href="#club">Клуб</a></li>
+  </ul>
+  <a class="mgo" style="--i:6" href="https://t.me/maksshadr">Записаться на&nbsp;сессию</a>
+</nav>
+<script>
+{const h=document.documentElement,b=document.querySelector('.mb'),d=document.getElementById('mdrawer'),sh=document.querySelector('.mshade');
+ const set=o=>{h.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');d.inert=!o;if(o)setTimeout(()=>d.querySelector('a').focus({preventScroll:true}),300)};
+ d.inert=true;
+ b.addEventListener('click',()=>set(!h.classList.contains('mopen')));sh.addEventListener('click',()=>set(false));
+ d.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('mopen')){set(false);b.focus()}});
+ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)set(false)});}
+</script>
 <div class="cur" aria-hidden="true"></div>
 <script>
 {const c=document.querySelector('.cur');

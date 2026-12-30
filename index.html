@@ -20,7 +20,7 @@
   --teal:#1f4b4a;--ember:#e07b4f;--mint:#a9c9c0;--deep:#173332;
   --frost-hi:rgba(255,255,255,.07);--frost-lo:rgba(0,0,0,.14);
   --serif:"Noto Serif Display",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,2.4vw,40px);
+  --ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,3.4vw,64px);--maxw:1680px;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -64,10 +64,10 @@ h2 em,.it{font-style:italic}
 /* Первый экран: фото без рамки уходит в правый край, слева одна группа текста */
 #top-old{display:none!important}
 .hero2{--h2-m:clamp(20px,3.4vw,56px);position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 0% 0%,rgba(42,92,88,.55),transparent 70%),radial-gradient(40% 50% at 18% 100%,rgba(224,123,79,.16),transparent 70%),var(--ground)}
-.hero2 .h2photo{position:absolute;top:50%;right:max(var(--pad),calc((100% - 1320px) / 2));transform:translateY(-52%);height:min(680px,66svh);width:auto;aspect-ratio:4/5;margin:0;z-index:1;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.hero2 .h2photo{position:absolute;top:50%;right:max(var(--pad),calc((100% - var(--maxw)) / 2));transform:translateY(-52%);height:min(680px,66svh);width:auto;aspect-ratio:4/5;margin:0;z-index:1;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .hero2 .h2photo img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
 .hero2 .h2photo::after{content:none}
-.hero2 .h2frame{position:relative;z-index:2;height:100%;padding:clamp(20px,3.6vh,36px) max(var(--pad),calc((100% - 1320px) / 2));display:grid;grid-template-rows:auto 1fr auto}
+.hero2 .h2frame{position:relative;z-index:2;height:100%;padding:clamp(20px,3.6vh,36px) max(var(--pad),calc((100% - var(--maxw)) / 2));display:grid;grid-template-rows:auto 1fr auto}
 .hero2 .h2nav ul{display:flex;flex-wrap:wrap;column-gap:clamp(20px,2.4vw,40px);row-gap:4px;list-style:none;margin:0;padding:0}
 .hero2 .h2nav a{font-size:17px;line-height:1.3;color:var(--ink-2);text-decoration:none;display:inline-block;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s var(--ease),background-size .4s var(--ease)}
 .hero2 .h2nav a:hover{color:var(--ink);background-size:100% 1px}
@@ -132,7 +132,7 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 <main>
 <style>
 .sec{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,12vw,180px) var(--pad)}
-.wrap{max-width:1320px;margin:0 auto}
+.wrap{max-width:var(--maxw);margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .lead{color:var(--ink-2);font-size:17px;max-width:34ch}
 
@@ -378,7 +378,7 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 
 <style>
 .foot{border-top:1px solid var(--rule);padding:clamp(56px,6vw,96px) var(--pad) 28px;color:var(--muted);line-height:1.5}
-.foot-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.foot-in{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .foot-brand{grid-column:1/6}
 .foot-name{font:200 clamp(24px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:0}
 .foot-role{margin:14px 0 0;max-width:36ch;color:var(--ink-2)}
@@ -387,7 +387,7 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .foot a{color:var(--ink-2);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s var(--ease),background-size .4s var(--ease)}
 .foot a:hover{color:var(--ink);background-size:100% 1px}
-.foot-bottom{max-width:1320px;margin:clamp(48px,5vw,80px) auto 0;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-bottom{max-width:var(--maxw);margin:clamp(48px,5vw,80px) auto 0;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media (max-width:860px){.foot-brand,.foot-contacts,.foot-docs{grid-column:1/-1}.foot-in{row-gap:36px}.foot ul{gap:0}.foot ul a{display:inline-block;padding:11px 0}}
 </style>
 <style>
